@@ -11,7 +11,7 @@ import { AuthLayout, Login } from './components/index.js'
 
 import AddPost from "./pages/AddPost";
 import Signup from './pages/Signup'
-import EditPosts from "./pages/EditPosts";
+import EditPosts from "./pages/EditPosts.jsx";
 
 import Post from "./pages/Post";
 
@@ -65,7 +65,7 @@ const router = createBrowserRouter([
             element: (
                 <AuthLayout authentication>
                     {" "}
-                    <EditPost />
+                    <EditPosts />
                 </AuthLayout>
             ),
         },
