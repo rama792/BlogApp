@@ -14,6 +14,7 @@
     "@tinymce/tinymce-react": "^6.3.1",
     "appwrite": "^30.0.0",
     "html-react-parser": "^6.1.12",
+    "lucide-react": "^1.92.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",
