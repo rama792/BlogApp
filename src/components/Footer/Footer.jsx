@@ -7,16 +7,16 @@ import {
   Home,
   FileText,
   User,
-  Code2,
-  Globe,
   ArrowUpRight,
   PenLine,
   Sparkles
 } from 'lucide-react'
 
+import GithubLogo from '../../assets/github.png'
+import LinkedInLogo from '../../assets/linkedin.jpg'
+
 function Footer() {
 
-  // Footer links are grouped to keep the component clean and maintainable.
   const footerLinks = [
     {
       title: 'Discover',
@@ -35,22 +35,34 @@ function Footer() {
     }
   ]
 
+  const socialLinks = [
+    {
+      name: 'GitHub',
+      url: 'https://github.com/rama792',
+      image: GithubLogo
+    },
+    {
+      name: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/ankit-singh-b96201264/',
+      image: LinkedInLogo
+    }
+  ]
+
   return (
     <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--surface)]">
 
-      {/* Decorative background elements */}
+      {/* Decorative background */}
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-500/5 blur-3xl" />
 
       <div className="page-container relative py-14">
 
-        {/* Main footer grid */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
 
-          {/* Brand information */}
+          {/* Brand Section */}
           <div className="lg:col-span-2">
 
             <Link to="/" className="inline-flex items-center">
-              <Logo width="105px" />
+              <Logo className="h-20" />
             </Link>
 
             <div className="mt-5 flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400">
@@ -64,33 +76,31 @@ function Footer() {
               and connect with a community of curious minds.
             </p>
 
-            {/* Social and developer links */}
+            {/* Social Links */}
             <div className="mt-7 flex items-center gap-3">
 
-              <a
-                href="https://github.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] transition-all duration-200 hover:-translate-y-1 hover:border-blue-500 hover:text-blue-600"
-              >
-                <Code2 size={19} />
-              </a>
-
-              <a
-                href="https://linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] transition-all duration-200 hover:-translate-y-1 hover:border-blue-500 hover:text-blue-600"
-              >
-                <Globe size={19} />
-              </a>
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${social.name} profile`}
+                  title={social.name}
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:shadow-lg"
+                >
+                  <img
+                    src={social.image}
+                    alt={social.name}
+                    className="h-full w-full object-contain"
+                  />
+                </a>
+              ))}
 
             </div>
           </div>
 
-          {/* Dynamic footer navigation */}
+          {/* Navigation Links */}
           {footerLinks.map((section) => (
             <div key={section.title}>
 
@@ -100,23 +110,20 @@ function Footer() {
 
               <ul className="space-y-5">
                 {section.links.map((link) => {
-
-                  // Dynamically render the icon component stored in the link object.
                   const Icon = link.icon
 
                   return (
                     <li key={link.name}>
                       <Link
                         to={link.path}
-                        className="group inline-flex items-center gap-3 text-sm text-[var(--muted)] transition-colors duration-200 hover:text-blue-600 dark:hover:text-blue-400"
+                        className="group inline-flex items-center gap-3 text-sm text-[var(--muted)] transition-colors hover:text-blue-600 dark:hover:text-blue-400"
                       >
                         <Icon size={17} strokeWidth={1.8} />
-
                         <span>{link.name}</span>
 
                         <ArrowUpRight
                           size={14}
-                          className="opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
+                          className="opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
                         />
                       </Link>
                     </li>
@@ -129,14 +136,13 @@ function Footer() {
 
         </div>
 
-        {/* Bottom footer section */}
+        {/* Bottom Section */}
         <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-[var(--border)] pt-7 text-center sm:flex-row sm:text-left">
 
           <p className="text-xs text-[var(--muted)] sm:text-sm">
             © 2026 BlogNest. All rights reserved.
           </p>
 
-          {/* Developer attribution */}
           <p className="text-xs text-[var(--muted)] sm:text-sm">
             Designed & Developed by{' '}
             <span className="font-semibold text-[var(--foreground)]">
